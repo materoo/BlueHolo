@@ -65,7 +65,7 @@ Popup {
 
             Botao {
                 visible: painel.fechavel
-                text: "Fechar"
+                text: qsTr("Fechar")
                 onClicked: painel.close()
             }
         }

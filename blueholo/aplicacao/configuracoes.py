@@ -44,6 +44,16 @@ class Configuracoes:
         self._dados["ultimo_dispositivo"] = endereco
         self._gravar()
 
+    @property
+    def idioma(self):
+        idioma = self._dados.get("idioma")
+        return idioma if isinstance(idioma, str) else None
+
+    @idioma.setter
+    def idioma(self, idioma):
+        self._dados["idioma"] = idioma
+        self._gravar()
+
     def preferencia(self, endereco, chave):
         return self._dispositivo(endereco).get(chave)
 

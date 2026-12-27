@@ -15,7 +15,7 @@ ItemDelegate {
 
     padding: 12
     hoverEnabled: true
-    Accessible.name: dados.nome + ", " + dados.status + ", bateria " + dados.textoBateria
+    Accessible.name: qsTr("%1, %2, bateria %3").arg(dados.nome).arg(dados.status).arg(dados.textoBateria)
 
     background: Chanfro {
         corte: 12
@@ -99,7 +99,7 @@ ItemDelegate {
             }
 
             Text {
-                text: cartao.dados.bateria < 0 ? "não\ndisponível" : cartao.dados.textoBateria
+                text: cartao.dados.bateria < 0 ? qsTr("não\ndisponível") : cartao.dados.textoBateria
                 horizontalAlignment: Text.AlignRight
                 color: Tema.corDoNivel(cartao.dados.nivel)
                 opacity: cartao.dados.conectado ? 1 : 0
@@ -126,7 +126,7 @@ ItemDelegate {
                 Botao {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    text: cartao.dados.conectado ? "Desconectar" : "Conectar"
+                    text: cartao.dados.conectado ? qsTr("Desconectar") : qsTr("Conectar")
                     enabled: !cartao.bloqueado
                     onClicked: cartao.dados.conectado
                                ? cartao.ponte.desconectar(cartao.dados.caminho)
@@ -137,13 +137,13 @@ ItemDelegate {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     visible: cartao.podeTrocar
-                    text: "Trocar"
+                    text: qsTr("Trocar")
                     enabled: !cartao.bloqueado
                     onClicked: cartao.ponte.trocarPara(cartao.dados.caminho)
                     ToolTip.visible: hovered
                     ToolTip.delay: 400
                     ToolTip.text: cartao.podeTrocar
-                                  ? "Desconecta " + cartao.ponte.destaque.nome + " e conecta este" : ""
+                                  ? qsTr("Desconecta %1 e conecta este").arg(cartao.ponte.destaque.nome) : ""
                 }
             }
         }

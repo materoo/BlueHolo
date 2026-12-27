@@ -3,6 +3,7 @@ import hashlib
 from PySide6.QtCore import Property, QObject, Signal, Slot
 
 from blueholo.holograma import catalogo, miniatura
+from blueholo.idioma import t
 from blueholo.interface.lista import Lista
 
 TAMANHO_DO_PIN = 16
@@ -23,6 +24,7 @@ class PonteDaBusca(QObject):
         self._pareando = None
         self._mostrar_sem_nome = False
         self._lista = Lista(self)
+        ponte.idiomaMudou.connect(self._atualizar)
         nucleo.estado_mudou.connect(self._receber_estado)
         nucleo.busca_mudou.connect(self._receber_busca)
         nucleo.pedido_mudou.connect(self._receber_pedido)
@@ -75,8 +77,8 @@ class PonteDaBusca(QObject):
         semente = hashlib.sha256(encontrado.endereco.encode()).digest()
         return {
             "caminho": encontrado.caminho,
-            "nome": encontrado.nome or f"Sem nome ({encontrado.endereco})",
-            "tipo": encontrado.tipo.value,
+            "nome": encontrado.nome or t("Sem nome ({endereco})", endereco=encontrado.endereco),
+            "tipo": t(encontrado.tipo.value),
             "sinal": encontrado.sinal,
             "angulo": int.from_bytes(semente[:2]) % 360,
             "raio": 0.24 + (4 - encontrado.sinal) * 0.18,

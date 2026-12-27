@@ -18,6 +18,7 @@ from blueholo.aplicacao.configuracoes import (
 )
 from blueholo.bluetooth.simulado import FonteSimulada
 from blueholo.bluetooth.sistema import FonteSistema
+from blueholo.idioma import t
 from blueholo.interface.bandeja import Bandeja
 from blueholo.interface.busca import PonteDaBusca
 from blueholo.interface.instancia import MOSTRAR, SAIR, InstanciaUnica
@@ -44,7 +45,7 @@ def encerrar_aberto():
     if encerrou:
         instancia.fechar()
         return 0
-    print("O BlueHolo está aberto e não encerrou.", file=sys.stderr)
+    print(t("O BlueHolo está aberto e não encerrou."), file=sys.stderr)
     return 1
 
 
@@ -61,7 +62,7 @@ def abrir(cenario=None, na_bandeja=False):
     if not instancia.assumir():
         if na_bandeja or instancia.pedir(MOSTRAR):
             return 0
-        print("O BlueHolo já está aberto, mas não respondeu.", file=sys.stderr)
+        print(t("O BlueHolo já está aberto, mas não respondeu."), file=sys.stderr)
         return 1
 
     def criar_fonte(ao_mudar):

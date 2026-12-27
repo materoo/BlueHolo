@@ -74,13 +74,13 @@ Item {
 
         Botao {
             visible: aviso.podeRepetir
-            text: "Tentar novamente"
+            text: qsTr("Tentar novamente")
             onClicked: aviso.ponte.repetir()
         }
 
         Botao {
             discreto: true
-            text: "Fechar"
+            text: qsTr("Fechar")
             onClicked: aviso.ponte.dispensarMensagem()
         }
     }

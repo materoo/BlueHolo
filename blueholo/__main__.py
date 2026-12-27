@@ -3,8 +3,11 @@ import asyncio
 import logging
 import sys
 
+from blueholo import idioma
+from blueholo.aplicacao.configuracoes import Configuracoes, caminho_padrao
 from blueholo.bluetooth.simulado import CENARIOS, FonteSimulada
 from blueholo.bluetooth.sistema import FonteSistema
+from blueholo.idioma import t
 from blueholo.terminal import Monitor, tabela
 
 
@@ -42,6 +45,7 @@ def principal():
     analisador.add_argument("--sair", action="store_true")
     opcoes = analisador.parse_args()
     logging.basicConfig(level=logging.WARNING)
+    idioma.definir(Configuracoes(caminho_padrao()).idioma or idioma.do_sistema())
     if opcoes.comando == "janela":
         from blueholo.interface.aplicativo import abrir, encerrar_aberto
 
@@ -53,7 +57,7 @@ def principal():
     except KeyboardInterrupt:
         print()
     except OSError as erro:
-        sys.exit(f"Não foi possível acessar o D-Bus do sistema: {erro}")
+        sys.exit(t("Não foi possível acessar o D-Bus do sistema: {erro}", erro=erro))
 
 
 if __name__ == "__main__":

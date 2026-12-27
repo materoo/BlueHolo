@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from blueholo.dominio.dispositivo import Dispositivo, Encontrado
 from blueholo.dominio.erros import ErroDeBluetooth
+from blueholo.idioma import t
 
 registro_de_log = logging.getLogger(__name__)
 
@@ -53,7 +54,7 @@ class Conexoes:
         except Exception:
             registro_de_log.exception("Falha inesperada em %s", repeticao.acao)
             resultado = Resultado(
-                False, "Ocorreu um erro inesperado.", repeticao=repeticao
+                False, t("Ocorreu um erro inesperado."), repeticao=repeticao
             )
         finally:
             self._ocupado = False
@@ -63,10 +64,14 @@ class Conexoes:
     async def _conectar(self, dispositivo):
         erro = await self._tentar_conectar(dispositivo)
         if erro is None:
-            return Resultado(True, f"{dispositivo.nome} conectado.", dispositivo)
+            return Resultado(True, t("{nome} conectado.", nome=dispositivo.nome), dispositivo)
         return Resultado(
             False,
-            f"Não foi possível conectar {dispositivo.nome}. {erro}",
+            t(
+                "Não foi possível conectar {nome}. {erro}",
+                nome=dispositivo.nome,
+                erro=erro,
+            ),
             falhas=(dispositivo.caminho,),
             repeticao=Repeticao("conectar", (dispositivo,)),
         )
@@ -74,10 +79,14 @@ class Conexoes:
     async def _desconectar(self, dispositivo):
         erro = await self._tentar_desconectar(dispositivo)
         if erro is None:
-            return Resultado(True, f"{dispositivo.nome} desconectado.")
+            return Resultado(True, t("{nome} desconectado.", nome=dispositivo.nome))
         return Resultado(
             False,
-            f"Não foi possível desconectar {dispositivo.nome}. {erro}",
+            t(
+                "Não foi possível desconectar {nome}. {erro}",
+                nome=dispositivo.nome,
+                erro=erro,
+            ),
             falhas=(dispositivo.caminho,),
             repeticao=Repeticao("desconectar", (dispositivo,)),
         )
@@ -87,27 +96,41 @@ class Conexoes:
         if erro is not None:
             return Resultado(
                 False,
-                f"A troca parou: não foi possível desconectar {atual.nome}. {erro}",
+                t(
+                    "A troca parou: não foi possível desconectar {nome}. {erro}",
+                    nome=atual.nome,
+                    erro=erro,
+                ),
                 falhas=(atual.caminho,),
                 repeticao=Repeticao("trocar", (atual, novo)),
             )
         erro = await self._tentar_conectar(novo)
         if erro is None:
             return Resultado(
-                True, f"{atual.nome} desconectado e {novo.nome} conectado.", novo
+                True,
+                t(
+                    "{antigo} desconectado e {novo} conectado.",
+                    antigo=atual.nome,
+                    novo=novo.nome,
+                ),
+                novo,
             )
-        falha = f"Não foi possível conectar {novo.nome}. {erro}"
+        falha = t(
+            "Não foi possível conectar {nome}. {erro}", nome=novo.nome, erro=erro
+        )
         if await self._tentar_conectar(atual) is None:
             return Resultado(
                 False,
-                f"{falha} {atual.nome} foi reconectado.",
+                t("{falha} {nome} foi reconectado.", falha=falha, nome=atual.nome),
                 conectado=atual,
                 falhas=(novo.caminho,),
                 repeticao=Repeticao("trocar", (atual, novo)),
             )
         return Resultado(
             False,
-            f"{falha} {atual.nome} também não reconectou.",
+            t(
+                "{falha} {nome} também não reconectou.", falha=falha, nome=atual.nome
+            ),
             falhas=(novo.caminho, atual.caminho),
             repeticao=Repeticao("conectar", (novo,)),
         )
@@ -120,16 +143,26 @@ class Conexoes:
         except ErroDeBluetooth as erro:
             return Resultado(
                 False,
-                f"Não foi possível parear {novo.nome}. {erro}",
+                t(
+                    "Não foi possível parear {nome}. {erro}",
+                    nome=novo.nome,
+                    erro=erro,
+                ),
                 falhas=(novo.caminho,),
                 repeticao=Repeticao("parear", (novo,)),
             )
         erro = await self._tentar_conectar(novo)
         if erro is None:
-            return Resultado(True, f"{novo.nome} pareado e conectado.", novo)
+            return Resultado(
+                True, t("{nome} pareado e conectado.", nome=novo.nome), novo
+            )
         return Resultado(
             False,
-            f"{novo.nome} foi pareado, mas não conectou. {erro}",
+            t(
+                "{nome} foi pareado, mas não conectou. {erro}",
+                nome=novo.nome,
+                erro=erro,
+            ),
             falhas=(novo.caminho,),
             repeticao=Repeticao("conectar", (novo,)),
         )
@@ -141,10 +174,10 @@ class Conexoes:
         except ErroDeBluetooth as erro:
             return Resultado(
                 False,
-                f"Não foi possível ligar o Bluetooth. {erro}",
+                t("Não foi possível ligar o Bluetooth. {erro}", erro=erro),
                 repeticao=Repeticao("ligar"),
             )
-        return Resultado(True, "Bluetooth ligado.")
+        return Resultado(True, t("Bluetooth ligado."))
 
     async def _tentar_conectar(self, dispositivo):
         self._ao_mudar(Operacao("conectando", dispositivo.caminho))

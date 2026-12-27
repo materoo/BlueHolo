@@ -2,6 +2,7 @@ from PySide6.QtCore import QObject, QTimer, Signal
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
+from blueholo.idioma import t
 from blueholo.interface.recursos import ICONE
 
 ESPERA_PELA_BANDEJA = 1000
@@ -15,11 +16,17 @@ class Bandeja(QObject):
         super().__init__(parent)
         self._ponte = ponte
         self._menu = QMenu()
-        self._menu.addAction("Abrir", self.abrir.emit)
+        self._acao_de_abrir = self._menu.addAction("", self.abrir.emit)
         self._menu.addSeparator()
-        self._menu.addAction("Sair", self.sair.emit)
+        self._acao_de_sair = self._menu.addAction("", self.sair.emit)
+        self._nomear_acoes()
         self._icone = None
         ponte.mudou.connect(self._atualizar)
+        ponte.idiomaMudou.connect(self._nomear_acoes)
+
+    def _nomear_acoes(self):
+        self._acao_de_abrir.setText(t("Abrir"))
+        self._acao_de_sair.setText(t("Sair"))
 
     def mostrar(self):
         if not QSystemTrayIcon.isSystemTrayAvailable():
@@ -37,7 +44,7 @@ class Bandeja(QObject):
             for d in self._ponte.dispositivos
             if d["conectado"]
         ]
-        return "\n".join(["BlueHolo", *(conectados or ["Nenhum dispositivo conectado"])])
+        return "\n".join(["BlueHolo", *(conectados or [t("Nenhum dispositivo conectado")])])
 
     def _atualizar(self):
         if self._icone:

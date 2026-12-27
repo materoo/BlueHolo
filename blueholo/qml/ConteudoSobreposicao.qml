@@ -42,7 +42,7 @@ Item {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        text: !conteudo.dados ? "" : conteudo.semBateria ? "não\ndisponível" : conteudo.dados.textoBateria
+        text: !conteudo.dados ? "" : conteudo.semBateria ? qsTr("não\ndisponível") : conteudo.dados.textoBateria
         color: conteudo.dados ? Tema.corDoNivel(conteudo.dados.nivel) : Tema.textoFraco
         font.family: conteudo.semBateria ? Tema.fonte : Tema.fonteNumerica
         font.pixelSize: conteudo.semBateria ? 11 : 19

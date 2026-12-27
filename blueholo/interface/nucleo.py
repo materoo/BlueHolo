@@ -7,6 +7,7 @@ from PySide6.QtCore import QObject, Signal
 from blueholo.aplicacao.busca import Busca, EstadoDaBusca
 from blueholo.aplicacao.conexoes import Conexoes
 from blueholo.dominio.dispositivo import EstadoBluetooth
+from blueholo.idioma import t
 from blueholo.interface.notificador import Notificador
 
 registro_de_log = logging.getLogger(__name__)
@@ -93,7 +94,7 @@ class Nucleo(QObject):
         except Exception:
             registro_de_log.exception("Falha inesperada na busca")
             self.busca_mudou.emit(
-                EstadoDaBusca(False, "Ocorreu um erro inesperado.")
+                EstadoDaBusca(False, t("Ocorreu um erro inesperado."))
             )
 
     async def _perguntar(self, pedido):

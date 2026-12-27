@@ -18,7 +18,7 @@ ColumnLayout {
 
         Text {
             Layout.fillWidth: true
-            text: "Por perto"
+            text: qsTr("Por perto")
             color: Tema.texto
             font.family: Tema.fonte
             font.pixelSize: 20
@@ -26,14 +26,14 @@ ColumnLayout {
         }
 
         Botao {
-            text: "Voltar"
+            text: qsTr("Voltar")
             enabled: !pagina.ponte.ocupado
             onClicked: pagina.voltar()
         }
     }
 
     Rotulo {
-        text: "Ative o modo de pareamento no aparelho. Em fones, costuma ser segurar o botão do estojo."
+        text: qsTr("Ative o modo de pareamento no aparelho. Em fones, costuma ser segurar o botão do estojo.")
     }
 
     ListaAnimada {
@@ -54,7 +54,7 @@ ColumnLayout {
     Interruptor {
         visible: pagina.busca.semNome > 0
         font.pixelSize: 14
-        text: "Mostrar " + pagina.busca.semNome + " sem nome"
+        text: qsTr("Mostrar %1 sem nome").arg(pagina.busca.semNome)
         checked: pagina.busca.mostrarSemNome
         onToggled: pagina.busca.mostrarSemNome = checked
     }
@@ -62,7 +62,7 @@ ColumnLayout {
     Botao {
         Layout.fillWidth: true
         implicitHeight: 42
-        text: pagina.busca.ativa ? "Procurando…" : "Procurar de novo"
+        text: pagina.busca.ativa ? qsTr("Procurando…") : qsTr("Procurar de novo")
         enabled: !pagina.busca.ativa && !pagina.ponte.ocupado
         onClicked: pagina.busca.iniciar()
     }

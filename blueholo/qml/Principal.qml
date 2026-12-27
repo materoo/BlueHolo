@@ -15,7 +15,7 @@ ApplicationWindow {
     property real passo: buscando ? 1 : 0
 
     width: 1080
-    height: 700
+    height: 760
     minimumWidth: 840
     minimumHeight: 540
     title: "BlueHolo"
@@ -121,13 +121,13 @@ ApplicationWindow {
 
                 Botao {
                     discreto: true
-                    text: "Configurações"
+                    text: qsTr("Configurações")
                     onClicked: configuracoes.open()
                 }
 
                 Botao {
                     discreto: true
-                    text: "Sobre"
+                    text: qsTr("Sobre")
                     onClicked: sobre.open()
                 }
             }

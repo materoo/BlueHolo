@@ -13,7 +13,7 @@ ItemDelegate {
 
     padding: 12
     hoverEnabled: true
-    Accessible.name: dados.nome + ", " + dados.tipo + ", sinal " + dados.sinal + " de 4"
+    Accessible.name: qsTr("%1, %2, sinal %3 de 4").arg(dados.nome).arg(dados.tipo).arg(dados.sinal)
 
     background: Chanfro {
         corte: 12
@@ -60,7 +60,7 @@ ItemDelegate {
 
                 Text {
                     Layout.fillWidth: true
-                    text: cartao.dados.emOperacao ? "Pareando…" : cartao.dados.tipo
+                    text: cartao.dados.emOperacao ? qsTr("Pareando…") : cartao.dados.tipo
                     color: cartao.dados.emOperacao ? Tema.ciano : Tema.textoFraco
                     font.family: Tema.fonte
                     font.pixelSize: 13
@@ -97,7 +97,7 @@ ItemDelegate {
 
             Botao {
                 width: parent.width
-                text: cartao.dados.emOperacao ? "Cancelar" : "Parear e conectar"
+                text: cartao.dados.emOperacao ? qsTr("Cancelar") : qsTr("Parear e conectar")
                 enabled: cartao.dados.emOperacao || !cartao.ponte.ocupado
                 onClicked: cartao.dados.emOperacao
                            ? cartao.busca.cancelar()

@@ -24,7 +24,7 @@ ColumnLayout {
     }
 
     Text {
-        text: "Seus dispositivos"
+        text: qsTr("Seus dispositivos")
         color: Tema.texto
         font.family: Tema.fonte
         font.pixelSize: 20
@@ -56,7 +56,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 42
         principal: true
-        text: "Procurar dispositivos"
+        text: qsTr("Procurar dispositivos")
         enabled: pagina.ponte.situacao === "ligado" && !pagina.ponte.ocupado
         onClicked: pagina.procurar()
     }

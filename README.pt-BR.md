@@ -4,7 +4,9 @@
 
 O BlueHolo mostra a bateria dos seus dispositivos Bluetooth no Linux Mint e gerencia as conexões, com cada aparelho desenhado como um holograma 3D.
 
-![Janela principal com fones em 71% de bateria](docs/main.png)
+![Janela principal com fones em 71% de bateria](docs/pt/main.png)
+
+O app funciona em português e inglês. Na primeira abertura, ele segue o idioma do sistema, e você pode trocar quando quiser em **Configurações**.
 
 ## Recursos
 
@@ -65,17 +67,17 @@ Clicar em um dispositivo conectado também o mostra como holograma. O anel em vo
 3. Escolha o aparelho e clique em **Parear e conectar**.
 4. Se aparecer um código, siga as instruções na tela.
 
-![Radar mostrando quatro aparelhos por perto](docs/search.png)
+![Radar mostrando quatro aparelhos por perto](docs/pt/search.png)
 
 Quanto mais perto do centro está o pino, mais forte é o sinal. A direção do pino não significa nada, porque o Bluetooth não a informa.
 
-![Janela pedindo para comparar o código de pareamento](docs/pairing.png)
+![Janela pedindo para comparar o código de pareamento](docs/pt/pairing.png)
 
 ### Mudar as configurações
 
-Em **Configurações**, você escolhe o modelo de cada dispositivo, mostra a bateria sobre as outras janelas e define se o app inicia com o sistema.
+Em **Configurações**, você escolhe o modelo de cada dispositivo, mostra a bateria sobre as outras janelas, define se o app inicia com o sistema e troca o idioma.
 
-![Janela de configurações](docs/settings.png)
+![Janela de configurações](docs/pt/settings.png)
 
 Fechar a janela mantém o BlueHolo na bandeja. Para encerrar, use **Sair** no menu da bandeja.
 

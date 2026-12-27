@@ -1,5 +1,7 @@
 from datetime import datetime
 
+from blueholo.idioma import t
+
 
 def texto_seguro(texto):
     return "".join(c if c.isprintable() else "?" for c in texto)
@@ -7,20 +9,20 @@ def texto_seguro(texto):
 
 def situacao(estado):
     if not estado.servico_ativo:
-        return "Serviço de Bluetooth parado"
+        return t("Serviço de Bluetooth parado")
     if not estado.adaptador_presente:
-        return "Nenhum adaptador Bluetooth encontrado"
-    return "Bluetooth ligado" if estado.ligado else "Bluetooth desligado"
+        return t("Nenhum adaptador Bluetooth encontrado")
+    return t("Bluetooth ligado") if estado.ligado else t("Bluetooth desligado")
 
 
 def texto_da_bateria(dispositivo):
     if dispositivo.bateria is None:
-        return "não disponível"
+        return t("não disponível")
     return f"{dispositivo.bateria}%"
 
 
 def texto_da_conexao(dispositivo):
-    return "conectado" if dispositivo.conectado else "desconectado"
+    return t("conectado") if dispositivo.conectado else t("desconectado")
 
 
 def tabela(estado):
@@ -28,12 +30,12 @@ def tabela(estado):
     if not estado.servico_ativo or not estado.adaptador_presente:
         return linhas
     if not estado.dispositivos:
-        return [*linhas, "Nenhum dispositivo pareado"]
-    celulas = [("NOME", "TIPO", "STATUS", "BATERIA")]
+        return [*linhas, t("Nenhum dispositivo pareado")]
+    celulas = [(t("NOME"), t("TIPO"), t("STATUS"), t("BATERIA"))]
     celulas += [
         (
             texto_seguro(d.nome),
-            d.tipo.value,
+            t(d.tipo.value),
             texto_da_conexao(d),
             texto_da_bateria(d),
         )
@@ -59,18 +61,34 @@ def diferencas(antes, depois):
         nome = texto_seguro(atual.nome)
         if anterior is None:
             linhas.append(
-                f"{nome}: na lista, {texto_da_conexao(atual)}, "
-                f"bateria {texto_da_bateria(atual)}"
+                t(
+                    "{nome}: na lista, {conexao}, bateria {bateria}",
+                    nome=nome,
+                    conexao=texto_da_conexao(atual),
+                    bateria=texto_da_bateria(atual),
+                )
             )
             continue
         if anterior.nome != atual.nome:
-            linhas.append(f"{texto_seguro(anterior.nome)}: agora se chama {nome}")
+            linhas.append(
+                t(
+                    "{antigo}: agora se chama {nome}",
+                    antigo=texto_seguro(anterior.nome),
+                    nome=nome,
+                )
+            )
         if anterior.conectado != atual.conectado:
             linhas.append(f"{nome}: {texto_da_conexao(atual)}")
         if anterior.bateria != atual.bateria:
-            linhas.append(f"{nome}: bateria {texto_da_bateria(atual)}")
+            linhas.append(
+                t(
+                    "{nome}: bateria {bateria}",
+                    nome=nome,
+                    bateria=texto_da_bateria(atual),
+                )
+            )
     linhas += [
-        f"{texto_seguro(d.nome)}: saiu da lista"
+        t("{nome}: saiu da lista", nome=texto_seguro(d.nome))
         for caminho, d in anteriores.items()
         if caminho not in atuais
     ]
@@ -84,7 +102,7 @@ class Monitor:
     def mostrar(self, estado):
         if self._anterior is None:
             print("\n".join(tabela(estado)), flush=True)
-            print("\nAguardando mudanças. Ctrl+C para sair.\n", flush=True)
+            print(f"\n{t('Aguardando mudanças. Ctrl+C para sair.')}\n", flush=True)
         else:
             hora = datetime.now().strftime("%H:%M:%S")
             for linha in diferencas(self._anterior, estado):

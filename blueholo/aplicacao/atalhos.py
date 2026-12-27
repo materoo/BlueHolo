@@ -27,12 +27,15 @@ def conteudo(na_bandeja=False, lancador=LANCADOR):
         "Version=1.0",
         "Name=BlueHolo",
         "GenericName=Bateria Bluetooth",
+        "GenericName[en]=Bluetooth battery",
         "Comment=Bateria e conexões dos dispositivos Bluetooth",
+        "Comment[en]=Battery and connections of your Bluetooth devices",
         f"Exec={_citar(lancador)}{' --bandeja' if na_bandeja else ''}",
         "Icon=blueholo",
         "Terminal=false",
         "Categories=Utility;",
         "Keywords=bluetooth;bateria;fone;controle;",
+        "Keywords[en]=bluetooth;battery;headphones;controller;",
         "StartupWMClass=blueholo",
     ]
     if na_bandeja:

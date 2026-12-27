@@ -13,11 +13,35 @@ PainelFlutuante {
     readonly property var sobreposicao: sobreposicoes.todas.find(s => s.caminho === caminho) ?? null
     readonly property bool sobreposicaoLigada: !!sobreposicao && sobreposicao.ligada
 
-    titulo: "Configurações"
+    titulo: qsTr("Configurações")
     onAboutToShow: {
         const inicial = ponte.destaque ?? ponte.dispositivos[0]
         caminho = inicial ? inicial.caminho : ""
         ponte.dispensarErroDeModelo()
+    }
+
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 8
+
+        Rotulo {
+            Layout.fillWidth: true
+            color: Tema.texto
+            font.pixelSize: 15
+            text: qsTr("Idioma")
+        }
+
+        Repeater {
+            model: painel.ponte.idiomas
+
+            Opcao {
+                required property var modelData
+
+                text: modelData.nome
+                escolhida: painel.ponte.idioma === modelData.chave
+                onClicked: painel.ponte.definirIdioma(modelData.chave)
+            }
+        }
     }
 
     ColumnLayout {
@@ -26,7 +50,7 @@ PainelFlutuante {
         spacing: 12
 
         Rotulo {
-            text: "Dispositivo"
+            text: qsTr("Dispositivo")
         }
 
         Flow {
@@ -52,7 +76,7 @@ PainelFlutuante {
 
         Rotulo {
             Layout.topMargin: 8
-            text: "Tipo do modelo"
+            text: qsTr("Tipo do modelo")
         }
 
         Flow {
@@ -60,7 +84,7 @@ PainelFlutuante {
             spacing: 8
 
             Opcao {
-                text: "Automático"
+                text: qsTr("Automático")
                 escolhida: !!painel.dispositivo && painel.dispositivo.tipoManual === ""
                 onClicked: painel.ponte.definirTipo(painel.caminho, "")
             }
@@ -80,14 +104,14 @@ PainelFlutuante {
 
         Rotulo {
             Layout.topMargin: 8
-            text: "Modelo próprio"
+            text: qsTr("Modelo próprio")
         }
 
         Rotulo {
             color: Tema.texto
             text: painel.dispositivo && painel.dispositivo.modeloProprio
-                  ? "Em uso: seu arquivo " + painel.dispositivo.modelo.formato.toUpperCase() + "."
-                  : "Em uso: o modelo do tipo. Você pode usar um PNG, de preferência com fundo transparente, ou um GLB."
+                  ? qsTr("Em uso: seu arquivo %1.").arg(painel.dispositivo.modelo.formato.toUpperCase())
+                  : qsTr("Em uso: o modelo do tipo. Você pode usar um PNG, de preferência com fundo transparente, ou um GLB.")
         }
 
         Rotulo {
@@ -101,20 +125,20 @@ PainelFlutuante {
             spacing: 8
 
             Botao {
-                text: "Escolher PNG ou GLB"
+                text: qsTr("Escolher PNG ou GLB")
                 onClicked: seletor.open()
             }
 
             Botao {
                 visible: !!painel.dispositivo && painel.dispositivo.modeloProprio
-                text: "Voltar ao modelo do tipo"
+                text: qsTr("Voltar ao modelo do tipo")
                 onClicked: painel.ponte.removerModelo(painel.caminho)
             }
         }
 
         Interruptor {
             Layout.topMargin: 8
-            text: "Mostrar bateria sobre as janelas"
+            text: qsTr("Mostrar bateria sobre as janelas")
             checked: painel.sobreposicaoLigada
             onToggled: painel.sobreposicoes.ligar(painel.caminho, checked)
         }
@@ -126,12 +150,12 @@ PainelFlutuante {
 
             Rotulo {
                 Layout.fillWidth: false
-                text: "Opacidade"
+                text: qsTr("Opacidade")
             }
 
             Deslizante {
                 Layout.fillWidth: true
-                Accessible.name: "Opacidade da sobreposição"
+                Accessible.name: qsTr("Opacidade da sobreposição")
                 from: painel.sobreposicoes.opacidadeMinima
                 to: 1
                 value: painel.sobreposicao ? painel.sobreposicao.opacidade : 1
@@ -149,13 +173,13 @@ PainelFlutuante {
 
         Botao {
             visible: painel.sobreposicaoLigada
-            text: "Ajustar posição"
+            text: qsTr("Ajustar posição")
             onClicked: painel.sobreposicoes.ajustar(painel.caminho)
         }
 
         Rotulo {
             visible: painel.sobreposicaoLigada && !!painel.dispositivo && !painel.dispositivo.conectado
-            text: "A sobreposição aparece quando o dispositivo conectar."
+            text: qsTr("A sobreposição aparece quando o dispositivo conectar.")
         }
     }
 
@@ -167,7 +191,7 @@ PainelFlutuante {
     }
 
     Interruptor {
-        text: "Iniciar com o sistema, direto na bandeja"
+        text: qsTr("Iniciar com o sistema, direto na bandeja")
         checked: painel.ponte.iniciaComOSistema
         onToggled: painel.ponte.definirInicioComOSistema(checked)
     }
@@ -181,8 +205,8 @@ PainelFlutuante {
     FileDialog {
         id: seletor
 
-        title: "Escolher modelo"
-        nameFilters: ["Modelos (*.png *.PNG *.glb *.GLB)"]
+        title: qsTr("Escolher modelo")
+        nameFilters: [qsTr("Modelos (*.png *.PNG *.glb *.GLB)")]
         onAccepted: painel.ponte.associarModelo(painel.caminho, selectedFile)
     }
 }

@@ -3,11 +3,13 @@ from pathlib import Path
 
 from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
 
+from blueholo import idioma
 from blueholo.aplicacao.conexoes import Repeticao
 from blueholo.dominio.bateria import nivel_da_bateria
 from blueholo.dominio.dispositivo import Tipo
 from blueholo.holograma import catalogo, miniatura
 from blueholo.holograma.malha import ErroDeModelo
+from blueholo.idioma import t
 from blueholo.interface.lista import Lista
 
 STATUS_DA_OPERACAO = {
@@ -19,6 +21,7 @@ STATUS_DA_OPERACAO = {
 
 class Ponte(QObject):
     mudou = Signal()
+    idiomaMudou = Signal()
 
     def __init__(self, nucleo, configuracoes, pasta_de_modelos, inicio, parent=None):
         super().__init__(parent)
@@ -101,12 +104,15 @@ class Ponte(QObject):
             self._resultado and dispositivo.caminho in self._resultado.falhas
         )
         if em_operacao:
-            status = STATUS_DA_OPERACAO[operacao.acao]
+            status = t(STATUS_DA_OPERACAO[operacao.acao])
         elif falhou:
-            conexao = "conectado" if dispositivo.conectado else "desconectado"
-            status = f"Falhou, {conexao}"
+            status = (
+                t("Falhou, conectado")
+                if dispositivo.conectado
+                else t("Falhou, desconectado")
+            )
         else:
-            status = "Conectado" if dispositivo.conectado else "Desconectado"
+            status = t("Conectado") if dispositivo.conectado else t("Desconectado")
         bateria = dispositivo.bateria
         tipo_manual = self._tipo_manual(dispositivo)
         tipo = tipo_manual or dispositivo.tipo
@@ -116,7 +122,7 @@ class Ponte(QObject):
             "caminho": dispositivo.caminho,
             "endereco": dispositivo.endereco,
             "nome": dispositivo.nome,
-            "tipo": tipo.value,
+            "tipo": t(tipo.value),
             "tipoManual": tipo_manual.name if tipo_manual else "",
             "modelo": modelo,
             "miniatura": miniatura.endereco(modelo),
@@ -126,7 +132,9 @@ class Ponte(QObject):
             "falhou": falhou and not em_operacao,
             "status": status,
             "bateria": -1 if bateria is None else bateria,
-            "textoBateria": "não disponível" if bateria is None else f"{bateria}%",
+            "textoBateria": (
+                t("não disponível") if bateria is None else f"{bateria}%"
+            ),
             "nivel": nivel_da_bateria(bateria).value,
         }
 
@@ -212,13 +220,36 @@ class Ponte(QObject):
             self._configuracoes.ultimo_dispositivo = dispositivo.endereco
             self.mudou.emit()
 
-    @Property("QVariantList", constant=True)
+    @Property("QVariantList", notify=idiomaMudou)
     def tipos(self):
-        return [{"chave": tipo.name, "nome": tipo.value} for tipo in Tipo]
+        return [{"chave": tipo.name, "nome": t(tipo.value)} for tipo in Tipo]
+
+    @Property("QVariantList", notify=idiomaMudou)
+    def creditos(self):
+        return [
+            {**c, "titulo": t(c["titulo"]), "autor": t(c["autor"])}
+            for c in catalogo.creditos()
+        ]
 
     @Property("QVariantList", constant=True)
-    def creditos(self):
-        return catalogo.creditos()
+    def idiomas(self):
+        return [{"chave": c, "nome": n} for c, n in idioma.IDIOMAS.items()]
+
+    @Property(str, notify=idiomaMudou)
+    def idioma(self):
+        return idioma.atual()
+
+    @Slot(str)
+    def definirIdioma(self, chave):
+        if chave not in idioma.IDIOMAS or chave == idioma.atual():
+            return
+        idioma.definir(chave)
+        self._configuracoes.idioma = chave
+        self._resultado = None
+        self._erro_de_modelo = ""
+        self._erro_de_inicio = ""
+        self.idiomaMudou.emit()
+        self.mudou.emit()
 
     @Property(str, notify=mudou)
     def erroDeModelo(self):
@@ -241,7 +272,7 @@ class Ponte(QObject):
         try:
             nome = catalogo.importar(Path(arquivo.toLocalFile()), self._pasta_de_modelos)
         except ErroDeModelo as erro:
-            self._erro_de_modelo = f"{erro} O modelo atual foi mantido."
+            self._erro_de_modelo = t("{erro} O modelo atual foi mantido.", erro=erro)
         else:
             self._trocar_modelo(dispositivo, nome)
         self.mudou.emit()
@@ -282,5 +313,7 @@ class Ponte(QObject):
             self._inicio.definir(ligado)
             self._erro_de_inicio = ""
         except OSError as erro:
-            self._erro_de_inicio = f"Não foi possível salvar a opção: {erro.strerror}."
+            self._erro_de_inicio = t(
+                "Não foi possível salvar a opção: {erro}.", erro=erro.strerror
+            )
         self.mudou.emit()

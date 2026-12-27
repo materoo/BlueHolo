@@ -7,10 +7,10 @@ PainelFlutuante {
 
     required property var creditos
 
-    titulo: "Sobre o BlueHolo"
+    titulo: qsTr("Sobre o BlueHolo")
 
     Rotulo {
-        text: "Modelos 3D usados. O app aplica o efeito de holograma sobre eles."
+        text: qsTr("Modelos 3D usados. O app aplica o efeito de holograma sobre eles.")
     }
 
     Repeater {
@@ -20,14 +20,14 @@ PainelFlutuante {
             required property var modelData
 
             color: Tema.texto
-            text: modelData.titulo + ", de " + modelData.autor + ". " + modelData.licenca
+            text: qsTr("%1, de %2. %3").arg(modelData.titulo).arg(modelData.autor).arg(modelData.licenca)
                   + (modelData.link ? "\n" + modelData.link : "")
         }
     }
 
     Rotulo {
         color: Tema.texto
-        text: "Fonte Chakra Petch, de Cadson Demak. SIL Open Font License 1.1\nhttps://github.com/m4rc1e/Chakra-Petch"
+        text: qsTr("Fonte Chakra Petch, de Cadson Demak. SIL Open Font License 1.1") + "\nhttps://github.com/m4rc1e/Chakra-Petch"
     }
 
     Rotulo {

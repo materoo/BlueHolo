@@ -3,6 +3,7 @@ import logging
 from dataclasses import dataclass
 
 from blueholo.dominio.erros import ErroDeBluetooth
+from blueholo.idioma import t
 
 DURACAO = 60
 
@@ -32,7 +33,9 @@ class Busca:
                 await self._fonte.iniciar_busca()
             except ErroDeBluetooth as erro:
                 self._ao_mudar(
-                    EstadoDaBusca(False, f"Não foi possível procurar. {erro}")
+                    EstadoDaBusca(
+                        False, t("Não foi possível procurar. {erro}", erro=erro)
+                    )
                 )
                 return
             self._ativa = True

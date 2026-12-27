@@ -4,9 +4,9 @@
 
 BlueHolo shows the battery level of your Bluetooth devices on Linux Mint and manages their connections, with each device drawn as a 3D hologram.
 
-![Main window with earbuds at 71% battery](docs/main.png)
+![Main window with earbuds at 71% battery](docs/en/main.png)
 
-The app's interface is in Portuguese. This guide gives the button names as they appear on screen, with a translation.
+The app is available in English and Portuguese. It follows your system language the first time you open it, and you can change it at any time in **Settings**.
 
 ## Features
 
@@ -54,32 +54,32 @@ Click a device in the list to open its buttons:
 
 | Button | What it does |
 |---|---|
-| Conectar | Connects the device |
-| Desconectar | Disconnects the device |
-| Trocar | Disconnects the highlighted device and connects this one |
+| Connect | Connects the device |
+| Disconnect | Disconnects the device |
+| Switch | Disconnects the highlighted device and connects this one |
 
-Clicking a connected device also shows it as the hologram. The ring around the base is its battery level. "Não disponível" means the device does not report its battery.
+Clicking a connected device also shows it as the hologram. The ring around the base is its battery level. "Not available" means the device does not report its battery.
 
 ### Find a new device
 
 1. Put the device in pairing mode.
-2. Click **Procurar dispositivos** (Search for devices).
-3. Select the device and click **Parear e conectar** (Pair and connect).
+2. Click **Search for devices**.
+3. Select the device and click **Pair and connect**.
 4. If a code appears, follow the instructions on screen.
 
-![Radar showing four nearby devices](docs/search.png)
+![Radar showing four nearby devices](docs/en/search.png)
 
 The closer a pin is to the center, the stronger the signal. The direction of a pin has no meaning, because Bluetooth does not report it.
 
-![Dialog asking to compare a pairing code](docs/pairing.png)
+![Dialog asking to compare a pairing code](docs/en/pairing.png)
 
 ### Change settings
 
-**Configurações** (Settings) lets you choose the model of each device, show its battery over other windows (**Mostrar bateria sobre as janelas**) and start the app at login (**Iniciar com o sistema**).
+**Settings** lets you choose the model of each device, show its battery over other windows, start the app at login and change the language.
 
-![Settings window](docs/settings.png)
+![Settings window](docs/en/settings.png)
 
-Closing the window keeps BlueHolo in the tray. To quit, choose **Sair** in the tray menu.
+Closing the window keeps BlueHolo in the tray. To quit, choose **Quit** in the tray menu.
 
 ### Try it without Bluetooth devices
 
@@ -95,7 +95,7 @@ Quit BlueHolo first if it is running, then start it with simulated devices:
 ./uninstall.sh
 ```
 
-This removes the shortcuts and the Python environment, and asks before deleting your settings. The folder you cloned stays, so delete it yourself if you no longer want it.
+This removes the shortcuts and the Python environment, and asks before deleting your settings. The installer and uninstaller messages are in Portuguese: answer `s` for yes or `n` for no. The folder you cloned stays, so delete it yourself if you no longer want it.
 
 ## Run the tests
 

@@ -4,6 +4,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from blueholo.dominio.erros import ErroTraduzido
+from blueholo.idioma import t
+
 LIMITE_DE_TRIANGULOS = 200_000
 LIMITE_DE_NIVEIS = 64
 TRIANGULOS = 4
@@ -21,7 +24,7 @@ TIPOS_NUMERICOS = {
 COMPONENTES = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 
-class ErroDeModelo(Exception):
+class ErroDeModelo(ErroTraduzido):
     pass
 
 
@@ -184,7 +187,10 @@ class _Leitor:
         self._total += contagem // 3
         if self._total > LIMITE_DE_TRIANGULOS:
             raise ErroDeModelo(
-                f"O modelo passa de {LIMITE_DE_TRIANGULOS // 1000} mil triângulos."
+                t(
+                    "O modelo passa de {limite} mil triângulos.",
+                    limite=LIMITE_DE_TRIANGULOS // 1000,
+                )
             )
         pontos = self._ler_acessor(posicao)
         if indices is not None:

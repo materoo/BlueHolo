@@ -8,7 +8,7 @@ Window {
     readonly property var dados: sobreposicoes.emAjuste
 
     objectName: "ajuste"
-    title: "Ajustar posição da sobreposição"
+    title: qsTr("Ajustar posição da sobreposição")
     flags: Qt.Window | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     color: Qt.rgba(0, 0.03, 0.06, 0.55)
     visibility: Window.FullScreen
@@ -76,7 +76,7 @@ Window {
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "Arraste o ícone até o lugar desejado"
+                text: qsTr("Arraste o ícone até o lugar desejado")
                 color: Tema.texto
                 font.family: Tema.fonte
                 font.pixelSize: 18
@@ -88,13 +88,13 @@ Window {
 
                 Botao {
                     principal: true
-                    text: "Salvar"
+                    text: qsTr("Salvar")
                     onClicked: ajuste.sobreposicoes.salvarPosicao(
                         Math.round(icone.x + ajuste.x), Math.round(icone.y + ajuste.y))
                 }
 
                 Botao {
-                    text: "Cancelar"
+                    text: qsTr("Cancelar")
                     onClicked: ajuste.sobreposicoes.cancelarAjuste()
                 }
             }

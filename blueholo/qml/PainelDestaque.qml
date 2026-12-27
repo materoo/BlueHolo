@@ -16,12 +16,12 @@ Item {
     property real revelacao: 0
     readonly property var mensagens: ({
         "carregando": ["", ""],
-        "parado": ["Serviço de Bluetooth parado", "O app volta sozinho quando o serviço for iniciado."],
-        "sem_adaptador": ["Nenhum adaptador Bluetooth encontrado", "Conecte ou ative um adaptador."],
-        "desligado": ["Bluetooth desligado", "Ligue para ver e conectar seus dispositivos."],
+        "parado": [qsTr("Serviço de Bluetooth parado"), qsTr("O app volta sozinho quando o serviço for iniciado.")],
+        "sem_adaptador": [qsTr("Nenhum adaptador Bluetooth encontrado"), qsTr("Conecte ou ative um adaptador.")],
+        "desligado": [qsTr("Bluetooth desligado"), qsTr("Ligue para ver e conectar seus dispositivos.")],
         "ligado": ponte.dispositivos.length > 0
-                  ? ["Nenhum dispositivo conectado", "Escolha um na lista para conectar."]
-                  : ["Nenhum dispositivo pareado", "Procure um aparelho por perto para começar."]
+                  ? [qsTr("Nenhum dispositivo conectado"), qsTr("Escolha um na lista para conectar.")]
+                  : [qsTr("Nenhum dispositivo pareado"), qsTr("Procure um aparelho por perto para começar.")]
     })
 
     function chave(dispositivo) {
@@ -109,7 +109,7 @@ Item {
 
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: semDado ? "Bateria não disponível" : painel.exibido.textoBateria
+            text: semDado ? qsTr("Bateria não disponível") : painel.exibido.textoBateria
             color: cena.corBateria
             font.family: Tema.fonte
             font.weight: Font.Medium
@@ -145,9 +145,9 @@ Item {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
             text: painel.busca.erro !== "" ? painel.busca.erro
-                  : painel.busca.quantidade === 1 ? "1 aparelho por perto"
-                  : painel.busca.quantidade > 1 ? painel.busca.quantidade + " aparelhos por perto"
-                  : painel.busca.ativa ? "Procurando por perto" : "Nenhum aparelho encontrado"
+                  : painel.busca.quantidade === 1 ? qsTr("1 aparelho por perto")
+                  : painel.busca.quantidade > 1 ? qsTr("%1 aparelhos por perto").arg(painel.busca.quantidade)
+                  : painel.busca.ativa ? qsTr("Procurando por perto") : qsTr("Nenhum aparelho encontrado")
             color: painel.busca.erro !== "" ? Tema.vermelho : Tema.texto
             font.family: Tema.fonte
             font.pixelSize: 26
@@ -157,7 +157,7 @@ Item {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: "Quanto mais perto do centro, mais forte o sinal."
+            text: qsTr("Quanto mais perto do centro, mais forte o sinal.")
             color: Tema.textoFraco
             font.family: Tema.fonte
             font.pixelSize: 15
@@ -206,7 +206,7 @@ Item {
             visible: painel.ponte.situacao === "desligado"
             enabled: !painel.ponte.ocupado
             principal: true
-            text: painel.ponte.ocupado ? "Ligando…" : "Ligar Bluetooth"
+            text: painel.ponte.ocupado ? qsTr("Ligando…") : qsTr("Ligar Bluetooth")
             onClicked: painel.ponte.ligar()
         }
 
@@ -215,7 +215,7 @@ Item {
             Layout.maximumWidth: parent.width
             visible: painel.ponte.situacao === "ligado" && !!painel.ponte.ultimo
             enabled: !painel.ponte.ocupado
-            text: painel.ponte.ultimo ? "Conectar " + painel.ponte.ultimo.nome : ""
+            text: painel.ponte.ultimo ? qsTr("Conectar %1").arg(painel.ponte.ultimo.nome) : ""
             onClicked: painel.ponte.conectar(painel.ponte.ultimo.caminho)
         }
     }

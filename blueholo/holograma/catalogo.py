@@ -7,6 +7,7 @@ from PySide6.QtCore import QUrl
 from PySide6.QtGui import QImageReader
 
 from blueholo.holograma.malha import ErroDeModelo, carregar_malha
+from blueholo.idioma import t
 
 PASTA_PADRAO = Path(__file__).resolve().parent.parent / "modelos"
 LIMITE_DE_BYTES = 30 * 1024 * 1024
@@ -79,6 +80,8 @@ def _validar_png(origem):
     leitor.setAutoDetectImageFormat(False)
     tamanho = leitor.size()
     if max(tamanho.width(), tamanho.height()) > LIMITE_DE_PIXELS:
-        raise ErroDeModelo(f"A imagem passa de {LIMITE_DE_PIXELS} pixels de lado.")
+        raise ErroDeModelo(
+            t("A imagem passa de {limite} pixels de lado.", limite=LIMITE_DE_PIXELS)
+        )
     if leitor.read().isNull():
         raise ErroDeModelo("O arquivo PNG está danificado.")

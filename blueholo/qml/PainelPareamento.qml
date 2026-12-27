@@ -10,7 +10,7 @@ PainelFlutuante {
     property var pedido: null
     readonly property string tipo: pedido?.tipo ?? ""
 
-    titulo: pedido ? "Parear " + pedido.nome : ""
+    titulo: pedido ? qsTr("Parear %1").arg(pedido.nome) : ""
     fechavel: false
     closePolicy: Popup.NoAutoClose
 
@@ -38,10 +38,10 @@ PainelFlutuante {
     }
 
     Rotulo {
-        text: painel.tipo === "mostrar" ? "Digite este código no aparelho e aperte Enter nele."
-              : painel.tipo === "digitar" ? "Digite o código do aparelho. Em modelos antigos, costuma ser 0000 ou 1234."
-              : painel.pedido?.codigo ? "Confira se o mesmo código aparece no aparelho."
-              : "Este aparelho quer se parear com o computador."
+        text: painel.tipo === "mostrar" ? qsTr("Digite este código no aparelho e aperte Enter nele.")
+              : painel.tipo === "digitar" ? qsTr("Digite o código do aparelho. Em modelos antigos, costuma ser 0000 ou 1234.")
+              : painel.pedido?.codigo ? qsTr("Confira se o mesmo código aparece no aparelho.")
+              : qsTr("Este aparelho quer se parear com o computador.")
     }
 
     Text {
@@ -69,7 +69,7 @@ PainelFlutuante {
         color: Tema.texto
         font.family: Tema.fonte
         font.pixelSize: 24
-        Accessible.name: "Código do aparelho"
+        Accessible.name: qsTr("Código do aparelho")
         onAccepted: painel.busca.enviarCodigo(text)
         background: Chanfro {
             cor: Tema.translucido(Tema.ciano, 0.05)
@@ -82,14 +82,14 @@ PainelFlutuante {
         spacing: 8
 
         Botao {
-            text: "Cancelar"
+            text: qsTr("Cancelar")
             onClicked: painel.busca.cancelar()
         }
 
         Botao {
             visible: painel.tipo === "confirmar" || painel.tipo === "digitar"
             principal: true
-            text: painel.tipo === "digitar" ? "Enviar código" : painel.pedido?.codigo ? "Os códigos são iguais" : "Parear"
+            text: painel.tipo === "digitar" ? qsTr("Enviar código") : painel.pedido?.codigo ? qsTr("Os códigos são iguais") : qsTr("Parear")
             enabled: painel.tipo !== "digitar" || painel.busca.codigoValido(campo.text)
             onClicked: painel.tipo === "digitar" ? painel.busca.enviarCodigo(campo.text) : painel.busca.confirmar()
         }

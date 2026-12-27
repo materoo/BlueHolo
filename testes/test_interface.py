@@ -17,6 +17,7 @@ from PySide6.QtGui import QGuiApplication, QImage
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
+from blueholo import idioma
 from blueholo.aplicacao.atalhos import InicioAutomatico
 from blueholo.aplicacao.configuracoes import Configuracoes
 from blueholo.bluetooth.simulado import CENARIOS, FonteSimulada
@@ -160,6 +161,28 @@ def test_atualizacao_preserva_a_rolagem(montar, abrir_janelas):
     esperar(lambda: ponte.mensagem)
     QGuiApplication.processEvents()
     assert lista.property("contentY") == 60
+
+
+def test_troca_de_idioma_na_hora(montar, abrir_janelas):
+    ponte = montar()
+    janelas, _ = abrir_janelas(ponte)
+    janelas.mostrar()
+    esperar(lambda: ponte.situacao == "ligado")
+    bandeja = Bandeja(ponte)
+    botao = janelas.principal.findChild(QObject, "procurar")
+    assert botao.property("text") == "Procurar dispositivos"
+    ponte.definirIdioma("en")
+    try:
+        esperar(lambda: botao.property("text") == "Search for devices")
+        assert ponte.destaque["status"] == "Connected"
+        assert "Earbuds" in [tipo["nome"] for tipo in ponte.tipos]
+        assert [a.text() for a in bandeja._menu.actions()] == ["Open", "", "Quit"]
+        assert ponte._configuracoes.idioma == "en"
+    finally:
+        ponte.definirIdioma("pt")
+    esperar(lambda: botao.property("text") == "Procurar dispositivos")
+    assert ponte.destaque["status"] == "Conectado"
+    assert idioma.atual() == "pt"
 
 
 def test_holograma_se_materializa_e_troca(montar, abrir_janelas):

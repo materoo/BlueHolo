@@ -9,6 +9,7 @@ from blueholo.dominio.dispositivo import (
 )
 from blueholo.dominio.erros import ErroDeBluetooth
 from blueholo.dominio.pareamento import Pedido
+from blueholo.idioma import t
 
 APARELHOS = (
     ("Buds simulado", "audio-headset", True, 71),
@@ -73,6 +74,14 @@ def estado_inicial():
     )
 
 
+def com_nomes_traduzidos(estado):
+    return replace(
+        estado,
+        dispositivos=tuple(replace(d, nome=t(d.nome)) for d in estado.dispositivos),
+        encontrados=tuple(replace(e, nome=t(e.nome)) for e in estado.encontrados),
+    )
+
+
 class FonteSimulada:
     def __init__(self, ao_mudar, intervalo=2, cenario="normal", encenar=False):
         self._ao_mudar = ao_mudar
@@ -84,7 +93,7 @@ class FonteSimulada:
         self._cancelado = asyncio.Event()
 
     async def iniciar(self):
-        self._ao_mudar(self._estado)
+        self._ao_mudar(com_nomes_traduzidos(self._estado))
         if self._encenar_mudancas:
             self._tarefa = asyncio.create_task(self._encenar())
 
@@ -210,4 +219,4 @@ class FonteSimulada:
 
     def _publicar(self, estado):
         self._estado = estado
-        self._ao_mudar(estado)
+        self._ao_mudar(com_nomes_traduzidos(estado))

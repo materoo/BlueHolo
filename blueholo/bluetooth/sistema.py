@@ -9,6 +9,7 @@ from dbus_fast.unpack import unpack_variants
 from blueholo.bluetooth.registro import ADAPTADOR, DISPOSITIVO, Registro
 from blueholo.bluetooth.agente import AGENTE, Agente
 from blueholo.dominio.erros import ErroDeBluetooth
+from blueholo.idioma import t
 
 BLUEZ = "org.bluez"
 UPOWER = "org.freedesktop.UPower"
@@ -66,7 +67,7 @@ def traduzir(erro):
     for trecho, mensagem in MENSAGENS_POR_DETALHE.items():
         if trecho in erro.text.lower():
             return mensagem
-    return f"Detalhe do sistema: {erro.text}"
+    return t("Detalhe do sistema: {detalhe}", detalhe=erro.text)
 
 
 class FonteSistema:

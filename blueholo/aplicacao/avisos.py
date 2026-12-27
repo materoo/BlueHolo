@@ -1,4 +1,5 @@
 from blueholo.dominio.avisos import LIMITES, avaliar
+from blueholo.idioma import t
 
 
 class Avisos:
@@ -20,7 +21,12 @@ class Avisos:
                 dispositivo.endereco, "avisados", sorted(atualizados) or None
             )
         if novo is not None:
-            titulo = "Bateria muito baixa" if novo == LIMITES[0] else "Bateria baixa"
+            muito_baixa = novo == LIMITES[0]
             self._notificar(
-                titulo, f"{dispositivo.nome} está com {dispositivo.bateria}%."
+                t("Bateria muito baixa") if muito_baixa else t("Bateria baixa"),
+                t(
+                    "{nome} está com {bateria}%.",
+                    nome=dispositivo.nome,
+                    bateria=dispositivo.bateria,
+                ),
             )
