@@ -1,0 +1,98 @@
+{
+  "HEADSET": {
+    "arquivo": "headset.glb",
+    "rotacao": [
+      0,
+      50,
+      0
+    ],
+    "titulo": "Headset",
+    "autor": "Poly by Google",
+    "licenca": "CC BY 3.0",
+    "link": "https://poly.pizza/m/a7h9oaV3xzV"
+  },
+  "FONES_PEQUENOS": {
+    "arquivo": "fones_pequenos.glb",
+    "rotacao": [
+      8,
+      0,
+      0
+    ],
+    "titulo": "Estojo com fones",
+    "autor": "Projeto BlueHolo",
+    "licenca": "CC0 1.0",
+    "link": ""
+  },
+  "CONTROLE": {
+    "arquivo": "controle.glb",
+    "rotacao": [
+      0,
+      60,
+      0
+    ],
+    "titulo": "Low Poly Controller",
+    "autor": "Ginsta",
+    "licenca": "CC BY 3.0",
+    "link": "https://poly.pizza/m/fCyA3Ug79X"
+  },
+  "MOUSE": {
+    "arquivo": "mouse.glb",
+    "rotacao": [
+      20,
+      0,
+      0
+    ],
+    "titulo": "Computer mouse",
+    "autor": "Poly by Google",
+    "licenca": "CC BY 3.0",
+    "link": "https://poly.pizza/m/6ikB7PIRVyd"
+  },
+  "TECLADO": {
+    "arquivo": "teclado.glb",
+    "rotacao": [
+      45,
+      0,
+      0
+    ],
+    "titulo": "Keyboard",
+    "autor": "Alex Safayan",
+    "licenca": "CC BY 3.0",
+    "link": "https://poly.pizza/m/fOy2zvPJAj-"
+  },
+  "CAIXA_DE_SOM": {
+    "arquivo": "caixa_de_som.glb",
+    "rotacao": [
+      0,
+      0,
+      0
+    ],
+    "titulo": "Black/Grey Dual Subwoofer",
+    "autor": "Evol-Love",
+    "licenca": "CC BY 3.0",
+    "link": "https://poly.pizza/m/4LdzRBb5YCP"
+  },
+  "CELULAR": {
+    "arquivo": "celular.glb",
+    "rotacao": [
+      0,
+      0,
+      0
+    ],
+    "titulo": "Phone",
+    "autor": "Alex Safayan",
+    "licenca": "CC BY 3.0",
+    "link": "https://poly.pizza/m/1L9oJAw6nY2"
+  },
+  "GENERICO": {
+    "arquivo": "generico.glb",
+    "rotacao": [
+      0,
+      0,
+      0
+    ],
+    "titulo": "Núcleo com órbitas",
+    "autor": "Projeto BlueHolo",
+    "licenca": "CC0 1.0",
+    "link": ""
+  }
+}

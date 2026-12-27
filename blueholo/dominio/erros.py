@@ -1,0 +1,2 @@
+class ErroDeBluetooth(Exception):
+    pass
